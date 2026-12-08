@@ -693,7 +693,7 @@ const coverMatchers = [
   { test: /lepal/i, seq: lepalCoverSeq, link: '/lepal', desc: 'I led Lepal.ai’s visual identity, animation, and micro-interaction design from the ground up, helping the app reach 5,000+ weekly active users and increase subscription renewals by 15% within the first two months.' },
   { test: /\bhay\b/i, seq: hayCoverSeq, link: '/new-project-2', desc: 'I led the proposal for a new HYGGE product line for HAY, featuring four cohesive products that bring more vitality to home goods.' }, // 加词边界，免得误伤别的名字
   { test: /flowith/i, layer: flowithCoverLayer, link: 'https://flowith.io/home/' }, // 站外，新标签打开
-  { test: /parkinson|see what they see/i, seq: parkinsonCoverSeq }, // 名字里带任意一个都认
+  { test: /parkinson|see what they see/i, seq: parkinsonCoverSeq, link: '/see-what-they-see', desc: "An unbranded awareness campaign that helps people with Parkinson's, and the people who care for them, recognize hallucinations and delusions as a symptom, not a secret." }, // 名字里带任意一个都认
   { test: /kev/i, seq: kevzaraCoverSeq, link: '/kevzara' },
   { test: /jak/i, seq: jakafiCoverSeq, link: '/jakafi' },
   { test: /nik/i, seq: niktimvoCoverSeq, link: '/niktimvo' },

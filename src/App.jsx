@@ -5,6 +5,7 @@ import Nexus from './pages/Nexus'
 import Skinlab from './pages/Skinlab'
 import Globbbe from './pages/Globbbe'
 import Omnicom from './pages/Omnicom'
+import SeeWhatTheySee from './pages/SeeWhatTheySee'
 import JakafiNew from './pages/JakafiNew'
 import JakafiBackup from './pages/JakafiBackup'
 import Niktimvo from './pages/Niktimvo'
@@ -53,6 +54,8 @@ function App() {
             /jakafi 打开哪一份，由上面的 JAKAFI_LIVE 决定；/jakafi-backup 永远是旧版，自己随时能看。 */}
         <Route path="/jakafi" element={<JAKAFI_LIVE />} />
         <Route path="/jakafi-backup" element={<JakafiBackup />} />
+        {/* See What They See：就是那份 PDF，每页一张图竖着铺（src/pages/SeeWhatTheySee.jsx） */}
+        <Route path="/see-what-they-see" element={<SeeWhatTheySee />} />
         <Route path="/niktimvo" element={<Niktimvo />} />
         <Route path="/kevzara" element={<Kevzara />} />
         <Route path="/lepal" element={<Lepal />} />
