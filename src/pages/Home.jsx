@@ -680,6 +680,18 @@ const foodDeliveryCoverSeq = [{ type: 'img', src: foodDeliveryImg }]
 // desc = hover 时展开的项目介绍（文案取自 huiyangcreates.com 首页卡片）。跟着项目名走，换位置不会错位；
 //        在页面上编辑过的话，以编辑的内容为准。
 // link = 点封面跳去哪：'/xxx' 走站内路由，'http…' 开头的在新标签打开。不填就不可点。
+// ── Niktimvo 这张卡点进去是哪 ──────────────────────────────────
+// 'site' = 直接去客户的真站（新标签打开）——现在用的
+// 'case' = 回到站内的案例页 /niktimvo
+// 以后想恢复：把下面这行改成 'case' 就行，案例页本身一直都在，没删。
+const NIKTIMVO_LINK_MODE = 'site'
+const NIKTIMVO_SITE_URL = 'https://www.niktimvohcp.com/'
+// 你给的那串原始链接后面带着 Google Ads 的点击追踪参数
+// （?gclsrc=aw.ds&gad_source=1&gad_campaignid=…&gbraid=…&gclid=…），
+// 那是你自己点广告时浏览器带上的，对别人没意义也会过期，所以只留了干净的网址。
+// 真要一模一样的那串，把上面 NIKTIMVO_SITE_URL 换成完整链接即可。
+const niktimvoLink = NIKTIMVO_LINK_MODE === 'site' ? NIKTIMVO_SITE_URL : '/niktimvo'
+
 const coverMatchers = [
   // Product 的 HIVE：名字只叫 "HIVE"（或 "HIVE.ai"）才算，必须放在下面 /hive/i 之前，
   // 不然会被 HIVE.ai Rebranding 那条抢走
@@ -696,7 +708,7 @@ const coverMatchers = [
   { test: /parkinson|see what they see/i, seq: parkinsonCoverSeq, link: '/see-what-they-see', desc: "An unbranded awareness campaign that helps people with Parkinson's, and the people who care for them, recognize hallucinations and delusions as a symptom, not a secret." }, // 名字里带任意一个都认
   { test: /kev/i, seq: kevzaraCoverSeq, link: '/kevzara' },
   { test: /jak/i, seq: jakafiCoverSeq, link: '/jakafi' },
-  { test: /nik/i, seq: niktimvoCoverSeq, link: '/niktimvo' },
+  { test: /nik/i, seq: niktimvoCoverSeq, link: niktimvoLink }, // 去哪由上面的 NIKTIMVO_LINK_MODE 决定
   { test: /soundscape/i, seq: soundscapeCoverSeq },
   { test: /solar\s*x/i, seq: solarxCoverSeq },
   { test: /food\s*delivery/i, seq: foodDeliveryCoverSeq },
