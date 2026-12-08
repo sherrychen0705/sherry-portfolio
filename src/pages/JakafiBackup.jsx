@@ -1,3 +1,6 @@
+// Jakafi 的「备份版」= 改版之前的那一版，原封不动留着。
+// 线上地址 /jakafi 现在走的是 JakafiNew.jsx；这一版可以从 /jakafi-backup 打开看。
+// 想换回这一版：改 App.jsx 里 JAKAFI_LIVE 那一行（见那里的注释）。
 import { useEffect, useRef, useState } from 'react'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
@@ -105,7 +108,7 @@ function SectionNav() {
   )
 }
 
-function Jakafi() {
+function JakafiBackup() {
   const contentRef = useRef(null)
   return (
     <PasswordGate title="Jakafi — Incyte">
@@ -253,4 +256,4 @@ function Jakafi() {
   )
 }
 
-export default Jakafi
+export default JakafiBackup

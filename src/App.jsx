@@ -5,7 +5,8 @@ import Nexus from './pages/Nexus'
 import Skinlab from './pages/Skinlab'
 import Globbbe from './pages/Globbbe'
 import Omnicom from './pages/Omnicom'
-import Jakafi from './pages/Jakafi'
+import JakafiNew from './pages/JakafiNew'
+import JakafiBackup from './pages/JakafiBackup'
 import Niktimvo from './pages/Niktimvo'
 import Kevzara from './pages/Kevzara'
 import Lepal from './pages/Lepal'
@@ -19,6 +20,13 @@ import CustomCursor from './components/CustomCursor'
 // 首访 loading 动画暂时停用，import 一并注释掉（否则 lint 会报未使用）。
 // 想恢复：把这行和下面 <LoadingScreen /> 那行的注释一起去掉。
 // import LoadingScreen from './components/LoadingScreen'
+
+// ── Jakafi 版本开关 ──────────────────────────────────────────
+// /jakafi 这个地址打开哪一版：
+//   JakafiNew    = 新版（现在用的）
+//   JakafiBackup = 改版之前的旧版
+// 要换回旧版，把下面这行改成 JakafiBackup 就行，别的都不用动。
+const JAKAFI_LIVE = JakafiNew
 
 function App() {
   return (
@@ -41,7 +49,10 @@ function App() {
         <Route path="/skinlab" element={<Skinlab />} />
         <Route path="/globbbe" element={<Globbbe />} />
         <Route path="/omnicom-entry" element={<Omnicom />} />
-        <Route path="/jakafi" element={<Jakafi />} />
+        {/* Jakafi 有两份：改版前的旧版（JakafiBackup）和现在给大家看的新版（JakafiNew）。
+            /jakafi 打开哪一份，由上面的 JAKAFI_LIVE 决定；/jakafi-backup 永远是旧版，自己随时能看。 */}
+        <Route path="/jakafi" element={<JAKAFI_LIVE />} />
+        <Route path="/jakafi-backup" element={<JakafiBackup />} />
         <Route path="/niktimvo" element={<Niktimvo />} />
         <Route path="/kevzara" element={<Kevzara />} />
         <Route path="/lepal" element={<Lepal />} />
