@@ -14,6 +14,11 @@ import anim3 from '../assets/kevzara/anim-3.png'
 
 const animatedBanners = [anim1, anim2, anim3]
 
+// ── Banner Look and Feel 这一段的开关 ──────────────────────────
+// false = 整段（标题 + 那张图）都不显示，右边的目录里也不出现。
+// 以后想放出来：把下面这行改成 true 就行，别的都不用动，图和代码都还在。
+const SHOW_BANNER_LF = false
+
 const IMG = 'w-full'
 
 function Heading({ children }) {
@@ -27,7 +32,8 @@ function Body({ children }) {
 const NAV_SECTIONS = [
   { id: 'intro', label: 'intro' },
   { id: 'hcp', label: 'HCP Site' },
-  { id: 'banner', label: 'Banner Look and Feel' },
+  // 跟着上面的开关走：隐藏时这一条也从目录里拿掉
+  ...(SHOW_BANNER_LF ? [{ id: 'banner', label: 'Banner Look and Feel' }] : []),
   { id: 'animated', label: 'Animated Banner Campaigns' },
 ]
 
@@ -128,7 +134,8 @@ function Kevzara() {
         </Reveal>
       </section>
 
-      {/* Banner Look and Feel */}
+      {/* Banner Look and Feel —— 暂时隐藏，开关在文件顶部的 SHOW_BANNER_LF */}
+      {SHOW_BANNER_LF && (
       <section id="banner" className="container-fluid mt-24 text-left">
         <Reveal>
           <Heading>Banner Look and Feel</Heading>
@@ -137,6 +144,7 @@ function Kevzara() {
           <img src={bannerLf} alt="Banner look and feel system" className={IMG} />
         </Reveal>
       </section>
+      )}
 
       {/* Animated Banner Campaigns for HCP and DTC Audiences */}
       <section id="animated" className="container-fluid mt-24 text-left">
